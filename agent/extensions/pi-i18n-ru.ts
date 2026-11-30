@@ -946,6 +946,14 @@ const RUS: Record<string, string> = {
 	"Open the Plannotator Inbox in the browser, show its address, and brief the agent on it": "Открыть Plannotator Inbox в браузере, показать адрес и проинструктировать агента",
 	"Reload Pi to load the updated Plannotator (the same as /reload)": "Перезагрузить Pi для подгрузки обновлённого Plannotator (то же, что /reload)",
 	"Start in plan mode (restricted exploration and planning)": "Старт в plan-режиме (ограниченное исследование и планирование)",
+	"Submit your Plannotator plan for user review. Call this only while Plannotator planning mode is active, after writing your plan as a markdown file anywhere inside the working directory. Pass the path to the plan file (e.g. PLAN.md or plans/auth.md). The user reviews the plan in a visual browser UI and can approve, deny with feedback, or annotate it. This tool returns as soon as the review is open; the decision arrives later as a new message, so end your turn and wait for it, and do not implement before approval. If you revise the plan while the review is open, call this again with the same path to update the open review. If denied, edit the same file in place, then call this again with the same path.": "Отправить план Plannotator на ревью пользователем. Вызывай только в planning-режиме после записи плана в markdown-файл внутри рабочей директории. Укажи путь к файлу плана (напр. PLAN.md). Пользователь ревьюит план в browser UI и может одобрить, отклонить с фидбэком или аннотировать. Инструмент возвращает ответ сразу после открытия ревью; решение придёт позже отдельным сообщением, заверши ход и жди. Не реализуй до одобрения.",
+	"Path to the markdown plan file, relative to the working directory. Must end in .md or .mdx and resolve inside cwd.": "Путь к markdown-файлу плана, относительно рабочей директории. Должен заканчиваться на .md или .mdx и резолвиться внутри cwd.",
+	// @amaster.ai/pi-memory-mem0
+	"Read and manage long-term semantic memories about the user and their projects. Memories are facts extracted from past conversations, stored in Mem0.": "Чтение и управление долгосрочными семантическими воспоминаниями о пользователе и его проектах. Воспоминания — факты, извлечённые из прошлых разговоров, хранятся в Mem0.",
+	"The memory operation to perform.": "Операция с памятью.",
+	"Search query. Required for search.": "Запрос поиска. Обязателен для search.",
+	"Memory content to store. Required for add.": "Содержимое памяти для сохранения. Обязательно для add.",
+	"Memory id to remove. Required for delete.": "ID памяти для удаления. Обязателен для delete.",
 	// pi-code-previews
 	"Show code preview renderer health and settings": "Здоровье и настройки рендерера code preview",
 	"Configure code preview settings": "Настройки code preview",
@@ -1504,6 +1512,50 @@ export default async function (pi: ExtensionAPI) {
 			return origRML.apply(this, args);
 		};
 	}
+	// 3a. Text.prototype.render (pi-tui) — финальная страховка для строк боксов.
+	// ТUI-диф сравнивает строки ДО stdout-патча, поэтому выравнивание правого
+	// края рамки делаем на уровне render: если в кадре есть строка рамки
+	// (╭/╰) и она задаёт целевую ширину, все строки бокса в том же кадре
+	// приводятся к этой ширине (ANSI-aware). Покрывает welcome-бокс и любые
+	// другие боксы, чьи строки переводятся патчами выше.
+	try {
+		const tuiMod = await import("@earendil-works/pi-tui");
+		const TextCtor: any = tuiMod.Text;
+		if (TextCtor?.prototype && !TextCtor.prototype.render.__ruFramePatched) {
+			const origTextRender = TextCtor.prototype.render;
+			TextCtor.prototype.render = function patchedTextRender(this: any, ...args: any[]) {
+				const origLines = origTextRender.apply(this, args);
+				// 1.6.0: render() возвращает readonly string[] (кэш компонента) —
+				// мутировать на месте нельзя, копируем.
+				const lines: unknown[] = Array.isArray(origLines) ? [...origLines] : [];
+				try {
+					if (lines.length >= 3) {
+						const target = lines.reduce((best: number, l: unknown) => {
+							if (typeof l === "string" && (l.includes("╭") || l.includes("╰"))) {
+								const w = visWidth(l);
+								if (w > best) best = w;
+							}
+							return best;
+						}, 0);
+						if (target > 0) {
+							const canonSep = canonicalSepCol(lines.filter((l): l is string => typeof l === "string"));
+							for (let i = 0; i < lines.length; i++) {
+								if (typeof lines[i] === "string" && lines[i].includes("│")) {
+									lines[i] = normalizeBoxLine(alignSepToCol(lines[i], canonSep), target);
+								}
+							}
+						}
+					}
+				} catch {
+					// не критично
+				}
+				return lines;
+			};
+			TextCtor.prototype.render.__ruFramePatched = true;
+		}
+	} catch {
+		// pi-tui недоступен — выравнивание боксов пропускаем
+	}
 	// 3b. Welcome-бокс (pi-powerline-footer): переводим и выравниваем строки
 	// на уровне render(). ТUI-диф сравнивает строки ДО stdout-патча: перевод
 	// только на stdout давал «призрачные» хвосты — первый кадр (English, без
@@ -1555,10 +1607,13 @@ export default async function (pi: ExtensionAPI) {
 			if (!ctor?.prototype?.render || ctor.prototype.render.__ruPatched) return;
 			const origRender = ctor.prototype.render;
 			ctor.prototype.render = function patchedWelcomeRender(this: any, ...args: any[]) {
-				const lines = origRender.apply(this, args);
+				const origLines = origRender.apply(this, args);
+				// 1.6.0: render() возвращает readonly string[] (кэш компонента) —
+				// мутировать на месте нельзя, копируем.
+				const lines: unknown[] = Array.isArray(origLines) ? [...origLines] : [];
 				try {
-					if (Array.isArray(lines) && lines.length >= 3 && typeof lines[0] === "string") {
-						const target = visWidth(ru(lines[0]));
+					if (lines.length >= 3 && typeof lines[0] === "string") {
+						const target = visWidth(ru(lines[0] as string));
 						// Сначала переводим все строки, затем по ним ищем
 						// каноническую колонку внутреннего разделителя (│/┴)
 						// и ставим его на место в каждой строке — перевод
