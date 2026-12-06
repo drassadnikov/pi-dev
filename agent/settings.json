@@ -1,6 +1,6 @@
 {
   "defaultProvider": "llama.cpp",
-  "defaultModel": "inkling-2-mini",
+  "defaultModel": "qwen4-35b",
   "defaultThinkingLevel": "off",
   "telemetry": false,
   "offlineMode": true,
@@ -81,7 +81,7 @@
   "modelThinkingLevels": {
     "llama.cpp/qwen3.8-27b": "off"
   },
-  "cacheWarming": "off",
+  "cacheWarming": "on",
   "enableSkillCommands": false,
   "quietStartup": true,
   "enableInstallTelemetry": false,
