@@ -81,6 +81,33 @@
         }
       },
       {
+        "id": "qwen4-35b",
+        "name": "qwen4-35b",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://192.168.1.117:9931/v1",
+        "reasoning": false,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "maxTokens": 262144,
+        "compat": {
+          "supportsStore": false,
+          "supportsReasoningEffort": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens"
+        }
+      },
+      {
         "type": "classifier",
         "id": "qwen3-embedding-0.6b",
         "name": "qwen3-embedding-0.6b",
@@ -133,8 +160,26 @@
           "cacheWrite": 0
         },
         "contextWindow": 262144
+      },
+      {
+        "type": "classifier",
+        "id": "qwen4-35b",
+        "name": "qwen4-35b",
+        "api": "llama-cpp-classify",
+        "provider": "llama.cpp",
+        "baseUrl": "http://192.168.1.117:9931",
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144
       }
     ],
-    "checkedAt": 1796053959091
+    "checkedAt": 1796598135977
   }
 }
