@@ -63,8 +63,8 @@
         },
         {
           "id": "qwen4-35b",
-          "name": "Qwen4-35B-A3B ATX 24GB 4.6bpw",
-          "contextWindow": 262144,
+          "name": "Qwen4-35B-A3B",
+          "contextWindow": 65536,
           "maxTokens": 65536,
           "promptCache": {
             "short": 4096,
