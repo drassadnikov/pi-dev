@@ -2,6 +2,33 @@
   "llama.cpp": {
     "models": [
       {
+        "id": "inkling-2-mini",
+        "name": "inkling-2-mini",
+        "api": "openai-completions",
+        "provider": "llama.cpp",
+        "baseUrl": "http://192.168.1.117:9931/v1",
+        "reasoning": false,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "compat": {
+          "supportsStore": false,
+          "supportsReasoningEffort": false,
+          "supportsUsageInStreaming": true,
+          "supportsStrictMode": false,
+          "maxTokensField": "max_tokens"
+        }
+      },
+      {
         "id": "qwen3-embedding-0.6b",
         "name": "qwen3-embedding-0.6b",
         "api": "openai-completions",
@@ -81,15 +108,14 @@
         }
       },
       {
-        "id": "qwen4-35b",
-        "name": "qwen4-35b",
-        "api": "openai-completions",
+        "type": "classifier",
+        "id": "inkling-2-mini",
+        "name": "inkling-2-mini",
+        "api": "llama-cpp-classify",
         "provider": "llama.cpp",
-        "baseUrl": "http://192.168.1.117:9931/v1",
-        "reasoning": false,
+        "baseUrl": "http://192.168.1.117:9931",
         "input": [
-          "text",
-          "image"
+          "text"
         ],
         "cost": {
           "input": 0,
@@ -97,15 +123,7 @@
           "cacheRead": 0,
           "cacheWrite": 0
         },
-        "contextWindow": 262144,
-        "maxTokens": 262144,
-        "compat": {
-          "supportsStore": false,
-          "supportsReasoningEffort": false,
-          "supportsUsageInStreaming": true,
-          "supportsStrictMode": false,
-          "maxTokensField": "max_tokens"
-        }
+        "contextWindow": 1048576
       },
       {
         "type": "classifier",
@@ -147,24 +165,6 @@
         "type": "classifier",
         "id": "qwen3.8-27b",
         "name": "qwen3.8-27b",
-        "api": "llama-cpp-classify",
-        "provider": "llama.cpp",
-        "baseUrl": "http://192.168.1.117:9931",
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0,
-          "output": 0,
-          "cacheRead": 0,
-          "cacheWrite": 0
-        },
-        "contextWindow": 262144
-      },
-      {
-        "type": "classifier",
-        "id": "qwen4-35b",
-        "name": "qwen4-35b",
         "api": "llama-cpp-classify",
         "provider": "llama.cpp",
         "baseUrl": "http://192.168.1.117:9931",
@@ -180,6 +180,6 @@
         "contextWindow": 262144
       }
     ],
-    "checkedAt": 1796598135977
+    "checkedAt": 1796850885585
   }
 }

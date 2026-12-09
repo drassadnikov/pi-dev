@@ -1,7 +1,7 @@
 {
   "defaultProvider": "llama.cpp",
-  "defaultModel": "inkling-2-mini",
-  "defaultThinkingLevel": "off",
+  "defaultModel": "qwen4-35b",
+  "defaultThinkingLevel": "low",
   "telemetry": false,
   "offlineMode": true,
   "hideThinkingBlock": true,
@@ -75,13 +75,13 @@
     "{\"source\":\"npm:pi-web-ui\",\"scope\":\"user\"}": "0.122.0",
     "{\"source\":\"npm:pi-prompt-template-model\",\"scope\":\"user\"}": "0.12.3",
     "{\"source\":\"npm:@bacnh85/pi-obsidian\",\"scope\":\"user\"}": "0.9.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.3",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
     "{\"source\":\"npm:@heyhuynhgiabuu/pi-pretty\",\"scope\":\"user\"}": "0.10.0"
   },
   "modelThinkingLevels": {
     "llama.cpp/qwen3.8-27b": "off"
   },
-  "cacheWarming": "off",
+  "cacheWarming": "on",
   "enableSkillCommands": false,
   "quietStartup": true,
   "enableInstallTelemetry": false,
