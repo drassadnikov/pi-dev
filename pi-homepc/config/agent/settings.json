@@ -5,7 +5,7 @@
   "telemetry": false,
   "offlineMode": true,
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.9.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark",
   "terminal": {
     "showTerminalProgress": true,
@@ -13,7 +13,7 @@
   },
   "packages": [
     "C:\\Users\\HOME-PC\\.pi\\agent\\extensions\\inspect-image.ts",
-	"npm:pi-hashline-edit-pro",
+    "npm:pi-hashline-edit-pro",
     "npm:pi-web-access",
     "npm:bigpowers",
     "npm:pi-powerline-footer",
@@ -28,8 +28,9 @@
     "git:github.com/IzumiSy/pi-file-tree-browser",
     "npm:pi-editor",
     "npm:@schovest/pi-i18n",
-    "npm:@plannotator/pi-extension"
-  ], 
+    "npm:@plannotator/pi-extension",
+    "npm:pi-mcp-adapter"
+  ],
   "images": {
     "autoResize": true
   },
@@ -40,7 +41,9 @@
     "mermaid": "streaming"
   },
   "compaction": {
-    "enabled": false
+    "enabled": true,
+    "reserveTokens": 32768,
+    "keepRecentTokens": 20000
   },
   "defaultTools": [
     "+codemode"
@@ -48,7 +51,7 @@
   "pi-memory-mem0": {
     "mode": "embedded",
     "autoCapture": false,
-	"autoRecall": false,
+    "autoRecall": false,
     "oss": {
       "llm": {
         "provider": "vllm",
@@ -76,7 +79,7 @@
     "{\"source\":\"npm:pi-web-ui\",\"scope\":\"user\"}": "0.122.0",
     "{\"source\":\"npm:pi-prompt-template-model\",\"scope\":\"user\"}": "0.12.3",
     "{\"source\":\"npm:@bacnh85/pi-obsidian\",\"scope\":\"user\"}": "0.9.0",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.6.1",
     "{\"source\":\"npm:@heyhuynhgiabuu/pi-pretty\",\"scope\":\"user\"}": "0.10.0"
   },
   "modelThinkingLevels": {
@@ -98,5 +101,6 @@
     "cacheWarming": false,
     "compactionCosts": false,
     "reasoningDrops": false
-  }
+  },
+  "radiusIntroShown": true
 }
