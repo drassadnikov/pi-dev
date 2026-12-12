@@ -2,7 +2,7 @@
   "name": "pi-extensions",
   "private": true,
   "dependencies": {
-    "@amaster.ai/pi-memory-mem0": "^0.1.46",
+    "@amaster.ai/pi-memory-mem0": "^0.1.47",
     "@bacnh85/pi-obsidian": "^0.9.1",
     "@moyai/pi-session-hoarder": "^0.2.0",
     "@plannotator/pi-extension": "^0.29.29",
