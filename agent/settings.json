@@ -42,7 +42,7 @@
   },
   "compaction": {
     "enabled": true,
-    "reserveTokens": 65536,
+    "reserveTokens": 112144,
     "keepRecentTokens": 20000
   },
   "defaultTools": [
