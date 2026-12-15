@@ -65,7 +65,7 @@
           "id": "qwen4-35b",
           "name": "Qwen4-35B-A3B",
           "contextWindow": 262144,
-          "maxTokens": 65536,
+          "maxTokens": 32768,
           "promptCache": {
             "short": 4096,
             "long": 16384
