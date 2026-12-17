@@ -12,3 +12,6 @@ agent/pi-fff/
 agent/pi-web-access/
 agent/extensions-backup/
 **/node_modules/
+agent/extensions/image-cache.json
+agent/npm/local_cache/
+agent/npm/memory.db
