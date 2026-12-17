@@ -62,3 +62,17 @@ pi-dev/
 4. `pi update --extensions` для актуальных версий npm-пакетов; затем повторные патчи
    русификации (см. APPEND_SYSTEM.md, секция «Русификация»).
 
+## Шифрованные промты
+
+Промты хранятся в зашифрованном виде — файлы `*.enc` (openssl AES-256-CBC + PBKDF2,
+200000 итераций, salt). Пароль — у владельца репозитория (в репозиторий не пишется).
+
+Дешифровка перед восстановлением:
+
+```bash
+PW='<пароль>' openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in FILE.enc -out FILE
+```
+
+Зашифровано 17-12-2026 (42 файла): `agent/` (APPEND_SYSTEM.md, agents/, prompts/,
+extensions/), зеркало `pi-homepc/config/agent/`, `pi-homepc/extensions/`,
+`pi-homepc/config/APPEND_SYSTEM.md`, `pi-homepc/packages/pi-obsidian/skills/**/SKILL.md`.
